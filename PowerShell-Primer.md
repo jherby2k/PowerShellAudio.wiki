@@ -13,9 +13,9 @@ In the console world, there are dozens of different ways to specify options, eve
 
 Cmdlets are always named with a verb-noun pair. In AudioShell, the noun always begins with **Audio**. So if you want to get something audio-related, type _Get-Audio_ and then hit tab to cycle through the available options.
 
-Cmdlet parameters are always specified using the same syntax. For example: _Get-AudioFile -Path "<path_to_file>"_ sets the Path parameter. Often, one or parameter names are considered "default" and can be omitted. So _Get-AudioFile "<path_to_file>"_ also works just fine. Some parameters are simply switches, so no value needs to be provided. The _Export-AudioFile_ -Replace_ switch is an example.
+Cmdlet parameters are always specified using the same syntax. For example, _Get-AudioFile -Path "filename.wav"_ sets the Path parameter. Often, one or more parameters are considered "default", and the names can be omitted (as long as they are provided in the expected order). So _Get-AudioFile "<path_to_file>"_ also works just fine. Some parameters are simply switches, so no value needs to be provided. The _Export-AudioFile_ -Replace_ switch is an example.
 
-To cycle through the available parameters, type the _-_ and then hit tab.
+To cycle through the available parameters, type the _-_ and then hit tab to cycle through.
 
 ## Objects
 Because PowerShell works with objects, you're typically sending objects from one cmdlet to another. In AudioShell, those objects are usually of the class **AudioFile**. An **AudioFile** object has properties, like a **FileInfo** object (itself containing properties like the file name), an **AudioInfo** object (containing useful stuff like the bitrate and sample rate) and a Metadata object (containing tags like the artist and title). 
