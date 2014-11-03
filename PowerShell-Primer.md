@@ -7,7 +7,9 @@ PowerShell is the new command line and scripting environment for Windows. Tradit
 ## Cmdlets
 Cmdlets are easier to learn than executables, because they behave consistently no matter who developed them.
 
-In the console world, there are dozens of different ways to specify options, even for just getting help (--help, -h, -?, /?). In PowerShell, you can always get help for a cmdlet by using another cmdlet: _Get-Help_.
+In the console world, there are dozens of different ways to specify options, even for just getting help (--help, -h, -?, /?). In PowerShell, you can always get help for a cmdlet by using another cmdlet: _Get-Help_. For example:
+
+> Get-Help Export-AudioFile
 
 Cmdlets are always named with a verb-noun pair. In AudioShell, the noun always begins with **Audio**. So if you want to get something audio-related, type _Get-Audio_ and then hit tab to cycle through the available options.
 
