@@ -13,6 +13,8 @@ Cmdlets are always named with a verb-noun pair. In AudioShell, the noun always b
 
 Cmdlet parameters are always specified using the same syntax. For example: _Get-AudioFile -Path "<path_to_file>"_ sets the Path parameter. Often, one or parameter names are considered "default" and can be omitted. So _Get-AudioFile "<path_to_file>"_ also works just fine. Some parameters are simply switches, so no value needs to be provided. The _Export-AudioFile_ -Replace_ switch is an example.
 
+To cycle through the available parameters, type the _-_ and then hit tab.
+
 ## Objects
 Because PowerShell works with objects, you're typically sending objects from one cmdlet to another. In AudioShell, those objects are usually of the class **AudioFile**. An **AudioFile** object has properties, like a **FileInfo** object (itself containing properties like the file name), an **AudioInfo** object (containing useful stuff like the bitrate and sample rate) and a Metadata object (containing tags like the artist and title). 
 
@@ -21,11 +23,23 @@ Objects can also have methods on them, like **SaveMetadata**. In fact, all the _
 If you send an object to the console, you do get text, but that's because PowerShell calls the object's **ToString** method by default when displaying it.
 
 ## Pipes
-Usually you'll work with AudioShell by getting some AudioFiles, then "piping" them into one or more other cmdlets for processing. This is indicated by using the | (pipe) character. It says, "take this cmdlet's output, and use it as input for the next one."
+Usually you'll work with AudioShell by getting some AudioFiles, then "piping" them into one or more other cmdlets for processing. This is indicated with the | (pipe) character. It says, "take the preceding cmdlet's output, and use it as input for the next one."
 
-Sometimes a cmdlet doesn't provide output, at least by default. For example, the _Measure-AudioFile_ cmdlet adds ReplayGain metadata to the input AudioFile object. It doesn't actually output anything. If you want to then save the changes to disk, you can use the -PassThru switch along with a pipe. For example: _Get-AudioFile "input.flac" | Measure-AudioFile "ReplayGain" -PassThru | Save-Metadata_.
+Sometimes a cmdlet doesn't provide output, at least by default. For example, the _Measure-AudioFile_ cmdlet adds ReplayGain metadata to the input AudioFile object. It doesn't actually output anything. If you want to then save the changes to disk, you can use the _-PassThru_ switch along with a pipe. For example:
 
-You aren't limited to working with files one at a time. PowerShell is smart enough to deal with whole lists of objects. Instead of the above example, you could use _Get-AudioFile "*.flac" | Measure-AudioFile "ReplayGain" -PassThru | Save-Metadata_. In fact, AudioShell will process these files concurrently using multiple threads, and calculate the album ReplayGain value as well.
+> Get-AudioFile "input.flac" | Measure-AudioFile "ReplayGain" -PassThru | Save-Metadata
+
+You aren't limited to working with files one at a time. PowerShell is smart enough to deal with whole lists of objects. Instead of using the above example on each file in a directory, you could use:
+
+> Get-AudioFile "*.flac" | Measure-AudioFile "ReplayGain" -PassThru | Save-Metadata
+
+In fact, AudioShell will process these files concurrently using multiple threads, and calculate the album ReplayGain value as well.
 
 ## ForEach-Object
 In some advanced scenarios, you might want to loop through a whole directory tree, and process each directory as a separate album. For that, you can use a combination of the **Get-ChildItem** cmdlet (which supports recursive searches) and the **ForEach-Object** cmdlet.
+
+> Get-ChildItem C:\Users\Myself\Music -Directory -Recurse | ForEach-Object { $_ | Get-ChildItem -File -Filter *.flac | Measure-AudioFile ReplayGain -PassThru | Save-AudioMetadata }
+
+First, every directory under C:\Users\Myself\Music is recursively found, and then each directory object has a code block (indicated with the curly braces) executed on it. The directory object for each iteration is referred to by the special $_ variable.
+
+The ForEach-Object cmdlet is used often enough that a special alias, %, can be used instead of typing the full cmdlet name.
