@@ -19,13 +19,6 @@ Some parameters are simply switches, so no value needs to be provided. The _Expo
 
 To cycle through the available parameters, type the _-_ and then hit tab to cycle through.
 
-## Objects
-Because PowerShell works with objects, you're typically sending objects from one cmdlet to another. In AudioShell, those objects are usually of the class **AudioFile**. An **AudioFile** object has properties, like a **FileInfo** object (itself containing properties like the file name), an **AudioInfo** object (containing useful stuff like the bitrate and sample rate) and a Metadata object (containing tags like the artist and title). 
-
-Objects can also have methods on them, like **SaveMetadata**. In fact, all the _Save-Metadata_ cmdlet really does is call the provided AudioFile's own **SaveMetadata** method.
-
-If you send an object to the console, you do get text, but that's because PowerShell calls the object's **ToString** method by default when displaying it.
-
 ## Pipes
 Usually you'll work with AudioShell by getting some AudioFiles, then "piping" them into one or more other cmdlets for processing. This is indicated with the | (pipe) character. It says, "take the preceding cmdlet's output, and use it as input for the next one."
 
@@ -38,6 +31,30 @@ You aren't limited to working with files one at a time. PowerShell is smart enou
 > Get-AudioFile "*.flac" | Measure-AudioFile "ReplayGain" -PassThru | Save-Metadata
 
 In fact, AudioShell will process these files concurrently using multiple threads, and calculate the album ReplayGain value as well.
+
+## Objects
+Because PowerShell works with objects, you're typically sending objects from one cmdlet to another. In AudioShell, those objects are usually of the class **AudioFile**. An **AudioFile** object has properties, like a **FileInfo** object (itself containing properties like the file name), an **AudioInfo** object (containing useful stuff like the bitrate and sample rate) and a Metadata object (containing tags like the artist and title). 
+
+Objects can also have methods on them, like **SaveMetadata**. In fact, all the _Save-Metadata_ cmdlet really does is call the provided AudioFile's own **SaveMetadata** method.
+
+If you send an object to the console, you do get text, but that's because PowerShell calls the object's **ToString** method by default when displaying it.
+
+## Variables
+Let's say you want to temporarily store a cmdlet's output object, instead of piping it into another cmdlet right away. You might want to pipe it into multiple objects, or compare some properties on the object before passing it on. You can store output by assigning a variable. For example:
+
+> $file = Get-AudioFile "filename.wav"
+
+You can then pipe it into another cmdlet:
+
+> $file | Export-AudioFile "FLAC"
+
+print the object's AudioInfo property to the console:
+
+> $file.AudioInfo
+
+or just print the AudioFile to the console as-is:
+
+> $file
 
 ## ForEach-Object
 In some advanced scenarios, you might want to loop through a whole directory tree, and process each directory as a separate album. For that, you can use a combination of the **Get-ChildItem** cmdlet (which supports recursive searches) and the **ForEach-Object** cmdlet.
