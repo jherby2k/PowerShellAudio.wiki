@@ -7,7 +7,7 @@ PowerShell is the new command line and scripting environment for Windows. Tradit
 ## Cmdlets
 Cmdlets are easier to work with than executables, because they are consistent. In the console world, there are dozens of different switch conventions, even for getting help (--help, -h, -?, /?). In PowerShell, you can always get help for a cmdlet by using another cmdlet: _Get-Help_.
 
-Cmdlets are always named with a verb-noun pair. In AudioShell, the noun always begins with **Audio**. So if you want to get something audio-related, type _Get-Audio _and then hit tab to cycle through the available options.
+Cmdlets are always named with a verb-noun pair. In AudioShell, the noun always begins with **Audio**. So if you want to get something audio-related, type _Get-Audio_ and then hit tab to cycle through the available options.
 
 ## Objects
 Because PowerShell works with objects, you're typically sending objects from one cmdlet to another. In AudioShell, those objects are usually of the class **AudioFile**. An **AudioFile** object has properties, like a **FileInfo** object (itself containing properties like the file name), an **AudioInfo** object (containing useful stuff like the bitrate and sample rate) and a Metadata object (containing tags like the artist and title). Objects can also have methods on them, like **SaveMetadata**.
