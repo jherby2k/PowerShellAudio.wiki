@@ -4,4 +4,4 @@ To get started, browse the [[List of Cmdlets]]. To get help for a specific cmdle
 
 `Get-Help Get-AudioFile -Examples`
 
-If you are new to Windows PowerShell, here is a [[brief primer|PowerShell Primer]] to get you up and running
+If you are new to Windows PowerShell, here is a [[brief primer|PowerShell Primer]] to get you up and running.
