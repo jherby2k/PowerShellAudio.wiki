@@ -1,8 +1,8 @@
 ## Purpose
-This guide is intended to get you up and running with AudioShell if you've never used PowerShell before. For a more comprehensive introduction, visit <http://technet.microsoft.com/en-ca/scriptcenter/powershell.aspx> and watch some of the webcasts.
+This guide is intended to get you up and running with PowerShell Audio if you've never used PowerShell before. For a more comprehensive introduction, visit <http://technet.microsoft.com/en-ca/scriptcenter/powershell.aspx> and watch some of the webcasts.
 
 ## Introduction
-PowerShell is the new command line and scripting environment for Windows. Traditional console applications simply read and/or write text to and from the console. PowerShell works with objects instead of text, and instead of executables like _lame.exe_, it uses **cmdlets**, like _Get-AudioShell_.
+PowerShell is the new command line and scripting environment for Windows. Traditional console applications simply read and/or write text to and from the console. PowerShell works with objects instead of text, and instead of executables like _lame.exe_, it uses **cmdlets**, like _Get-AudioFile_.
 
 ## Cmdlets
 Cmdlets are easier to learn than executables, because they behave consistently no matter who developed them.
@@ -11,7 +11,7 @@ In the console world, there are dozens of different ways to specify options, eve
 
 > Get-Help Export-AudioFile
 
-Cmdlets are always named with a verb-noun pair. In AudioShell, the noun always begins with **Audio**. So if you want to get something audio-related, type _Get-Audio_ and then hit tab to cycle through the available options.
+Cmdlets are always named with a verb-noun pair. In PowerShell Audio, the noun always begins with **Audio**. So if you want to get something audio-related, type _Get-Audio_ and then hit tab to cycle through the available options.
 
 Cmdlet parameters are always specified using the same syntax. For example, _Get-AudioFile -Path "filename.wav"_ sets the Path parameter. Often, one or more parameters are considered "default", and the names can be omitted (as long as they are provided in the expected order). So _Get-AudioFile "filename.wav"_ also works just fine. The quotes can also be left out, assuming there are no spaces in the path.
 
@@ -20,7 +20,7 @@ Some parameters are simply switches, so no value needs to be provided. The _Expo
 To cycle through the available parameters, type the _-_ and then hit tab to cycle through.
 
 ## Pipes
-Usually you'll work with AudioShell by getting some AudioFiles, then "piping" them into one or more other cmdlets for processing. This is indicated with the | (pipe) character. It says, "take the preceding cmdlet's output, and use it as input for the next one."
+Usually you'll work with PowerShell Audio by getting some AudioFiles, then "piping" them into one or more other cmdlets for processing. This is indicated with the | (pipe) character. It says, "take the preceding cmdlet's output, and use it as input for the next one."
 
 Sometimes a cmdlet doesn't provide output, at least by default. For example, the _Measure-AudioFile_ cmdlet adds ReplayGain metadata to the input AudioFile object. It doesn't actually output anything. If you want to then save the changes to disk, you can use the _-PassThru_ switch along with a pipe. For example:
 
@@ -30,10 +30,10 @@ You aren't limited to working with files one at a time. PowerShell is smart enou
 
 > Get-AudioFile "*.flac" | Measure-AudioFile "ReplayGain" -PassThru | Save-Metadata
 
-In fact, AudioShell will process these files concurrently using multiple threads, and calculate the album ReplayGain value as well.
+In fact, PowerShell Audio will process these files concurrently using multiple threads, and calculate the album ReplayGain value as well.
 
 ## Objects
-Because PowerShell works with objects, you're typically sending objects from one cmdlet to another. In AudioShell, those objects are usually of the class **AudioFile**. An **AudioFile** object has properties, like a **FileInfo** object (itself containing properties like the file name), an **AudioInfo** object (containing useful stuff like the bitrate and sample rate) and a Metadata object (containing tags like the artist and title). 
+Because PowerShell works with objects, you're typically sending objects from one cmdlet to another. In PowerShell Audio, those objects are usually of the class **AudioFile**. An **AudioFile** object has properties, like a **FileInfo** object (itself containing properties like the file name), an **AudioInfo** object (containing useful stuff like the bitrate and sample rate) and a Metadata object (containing tags like the artist and title). 
 
 Objects can also have methods on them, like **SaveMetadata**. In fact, all the _Save-Metadata_ cmdlet really does is call the provided AudioFile's own **SaveMetadata** method.
 
