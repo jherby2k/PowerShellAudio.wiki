@@ -13,6 +13,8 @@ In the console world, there are dozens of different ways to specify options, eve
 
 Cmdlets are always named with a verb-noun pair. In PowerShell Audio, the noun always begins with **Audio**. So if you want to get something audio-related, type _Get-Audio_ and then hit tab to cycle through the available options.
 
+See the complete [[list of PowerShell Audio cmdlets|List of Cmdlets]].
+
 Cmdlet parameters are always specified using the same syntax. For example, _Get-AudioFile -Path "filename.wav"_ sets the Path parameter. Often, one or more parameters are considered "default", and the names can be omitted (as long as they are provided in the expected order). So _Get-AudioFile "filename.wav"_ also works just fine. The quotes can also be left out, assuming there are no spaces in the path.
 
 Some parameters are simply switches, so no value needs to be provided. The _Export-AudioFile -Replace_ switch is an example.
