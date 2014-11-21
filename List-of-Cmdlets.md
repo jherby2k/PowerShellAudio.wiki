@@ -1,7 +1,6 @@
 * [[Export-AudioFile]]
 * [[Get-AudioAnalyzerList]]
 * [[Get-AudioEncoderInfo]]
-* [[Get-AudioEncoderList]]
 * [[Get-AudioFile]]
 * [[Get-AudioInfo]]
 * [[Get-AudioMetadata]]
