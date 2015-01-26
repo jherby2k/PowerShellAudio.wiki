@@ -28,9 +28,11 @@ Convert your whole FLAC library to VBR AAC, with embedded cover art retrieved fr
     {
         $cover = $directory | Get-ChildItem -File -Include *.png,*.jpg | Get-AudioCoverArt | Convert-AudioCoverArt -MaxWidth 500 -ConvertToLossy
         $files = $directory | Get-ChildItem -File -Filter *.flac | Get-AudioFile
+
         if ($files -and $cover)
         {
             $files | Set-AudioFileCoverArt $cover
         }
+
         $files | Export-AudioFile "Apple AAC" "C:\Output\{Artist}\{Album}" -Name "{TrackNumber} - {Title}"
     }
