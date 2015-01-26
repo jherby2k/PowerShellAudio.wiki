@@ -1,17 +1,17 @@
 This command simply converts a folder full of FLAC files into MP3s:
-> Get-AudioFile *.flac  | Export-AudioFile "Lame MP3" -Directory C:\Output
+> Get-AudioFile *.flac  | Export-AudioFile "Lame MP3" C:\Output
 
-The Lame encoder uses VBR quality level 3 by default. To list the defaults:
-> Get-AudioEncoderDefaultSettingList "Lame MP3"
+To get a list of available encoders:
+> Get-AudioEncoderInfo
 
-To get all the available settings for Lame:
-> Get-AudioEncoderAvailableSettingList "Lame MP3"
+To get information about the Lame encoder, including the default and available settings:
+> Get-AudioEncoderInfo "Lame MP3"
 
-Add ReplayGain to your entire FLAC library, treating each directory as a separate album:
-> Get-ChildItem C:\Users\Myself\Music -Directory -Recurse | % { $_ | Get-ChildItem -File -Filter *.flac | Measure-AudioFile ReplayGain -PassThru | Save-AudioMetadata }
+Add ReplayGain 2.0 to your entire FLAC library, treating each directory as a separate album:
+> Get-ChildItem C:\Users\Myself\Music -Directory -Recurse | % { $_ | Get-ChildItem -File -Filter *.flac | Measure-AudioFile "ReplayGain 2.0" -PassThru | Save-AudioFileMetadata }
 
 Convert your whole FLAC library to VBR AAC, with SoundCheck tags calculated from album ReplayGain information:
-> Get-ChildItem C:\Users\Myself\Music -Filter *.flac -Recurse | Get-AudioFile | Export-AudioFile "Apple AAC" -Directory "C:\Output\{Artist}\{Album}" -Setting @{AddSoundCheck = "Album"} -Name "{TrackNumber} - {Title}"
+> Get-ChildItem C:\Users\Myself\Music -Filter *.flac -Recurse | Get-AudioFile | Export-AudioFile "Apple AAC" "C:\Output\{Artist}\{Album}" -Name "{TrackNumber} - {Title}" -Setting @{AddSoundCheck = "Album"}
 
 Convert your whole FLAC library to VBR MP3, with ReplayGain directly applied to the resulting volume levels:
-> Get-ChildItem C:\Users\Myself\Music -Filter *.flac -Recurse | Get-AudioFile | Export-AudioFile "Lame MP3" -Directory "C:\Output\{Artist}\{Album}" -Setting @{ApplyGain = "Album"} -Name "{TrackNumber} - {Title}"
+> Get-ChildItem C:\Users\Myself\Music -Filter *.flac -Recurse | Get-AudioFile | Export-AudioFile "Lame MP3" -Directory "C:\Output\{Artist}\{Album}" -Name "{TrackNumber} - {Title}" -Setting @{ApplyGain = "Album"}
