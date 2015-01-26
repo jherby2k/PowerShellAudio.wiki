@@ -22,7 +22,7 @@ Convert your whole FLAC library to VBR MP3, with ReplayGain directly applied to 
 
     Get-ChildItem C:\Users\Myself\Music -Filter *.flac -Recurse | Get-AudioFile | Export-AudioFile "Lame MP3" -Directory "C:\Output\{Artist}\{Album}" -Name "{TrackNumber} - {Title}" -Setting @{ApplyGain = "Album"}
 
-Convert your whole FLAC library to VBR AAC, with embedded cover art retrieved from images located in each subdirectory. Images are scaled and converted to JPEG for efficiency:
+Convert your whole FLAC library to VBR AAC, with embedded cover art retrieved from images located in each subdirectory. Embedded images are scaled and/or converted to JPEG for efficiency, where necessary:
 
     foreach ($directory in Get-ChildItem C:\Users\Myself\Music -Directory -Recurse)
     {
