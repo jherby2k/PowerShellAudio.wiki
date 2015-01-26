@@ -15,3 +15,15 @@ Convert your whole FLAC library to VBR AAC, with SoundCheck tags calculated from
 
 Convert your whole FLAC library to VBR MP3, with ReplayGain directly applied to the resulting volume levels:
 > Get-ChildItem C:\Users\Myself\Music -Filter *.flac -Recurse | Get-AudioFile | Export-AudioFile "Lame MP3" -Directory "C:\Output\{Artist}\{Album}" -Name "{TrackNumber} - {Title}" -Setting @{ApplyGain = "Album"}
+
+Convert your whole FLAC library to VBR AAC, with embedded cover art retrieved from images located in each subdirectory. Images are scaled and converted to JPEG for efficiency:
+> foreach ($directory in Get-ChildItem C:\Users\Myself\Music -Directory -Recurse)
+> {
+>     $cover = $directory | Get-ChildItem -File -Include *.png,*.jpg | Get-AudioCoverArt | Convert-AudioCoverArt -MaxWidth 500 -ConvertToLossy
+>     $files = $directory | Get-ChildItem -File -Filter *.flac | Get-AudioFile
+>     if ($files -and $cover)
+>     {
+>         $files | Set-AudioFileCoverArt $cover
+>     }
+>     $files | Export-AudioFile "Apple AAC" "C:\Output\{Artist}\{Album}" -Name "{TrackNumber} - {Title}"
+> }
